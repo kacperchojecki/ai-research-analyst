@@ -14,4 +14,17 @@ def get_value(df, section, label, col):
         if str(df.iloc[row, 1]).strip() == label:
             return df.iloc[row, col]
     raise ValueError(f"{label} not found under {section}")
-print(get_value(df, "VENDAS E DISTRATOS", "VGV (em R$ mil)", 52))
+kpis = [
+    {"kpi_id": "launches_vgv", "section": "Lançamentos", "label": "VGV (em R$ mil) - Parte Cury"},
+    {"kpi_id": "gross_sales_vgv", "section": "VENDAS E DISTRATOS", "label": "VGV (em R$ mil)"},
+    {"kpi_id": "cancellations_vgv", "section": "VENDAS E DISTRATOS", "label": "Distratos"},
+    {"kpi_id": "net_sales_vgv", "section": "VENDAS E DISTRATOS", "label": "Vendas Líquidas parte Cury"},
+    {"kpi_id": "avg_sales_price", "section": "VENDAS E DISTRATOS", "label": "Preço médio por unidade (em R$)"},
+    {"kpi_id": "vso_net", "section": "VENDAS E DISTRATOS", "label": "VSO Líquido"},
+    {"kpi_id": "landbank_vgv", "section": "Banco de Terrenos", "label": "Banco de Terrenos (VGV, R$ milhões)*"},
+
+]
+
+for kpi in kpis:
+    value = get_value(df, kpi["section"], kpi["label"], 52)
+    print(kpi["kpi_id"], value)
