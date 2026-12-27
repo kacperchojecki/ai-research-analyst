@@ -1,25 +1,8 @@
 import pandas as    pd
+from loader_utils import get_value, find_column
 xls = pd.ExcelFile("data/cury_2026Q3_spreadsheet.xlsx")
 df = pd.read_excel(xls, sheet_name=xls.sheet_names[1], header=None)
 
-def get_value(df, section, label, label_col, col):
-    section_row = None
-    for row in range(df.shape[0]):
-        if str(df.iloc[row, label_col]).strip() == section:
-            section_row = row
-            break
-    if section_row is None:
-        raise ValueError(f"Section {section} not found")
-    for row in range(section_row + 1, df.shape[0]):
-        if str(df.iloc[row, label_col]).strip() == label:
-            return df.iloc[row, col]
-    raise ValueError(f"{label} not found under {section}")
-def find_column(df, text):
-    for row in range(df.shape[0]):
-        for col in range(df.shape[1]):
-            if text in str(df.iloc[row, col]):
-                return col
-    raise ValueError(f"{text} not found") 
 kpis = [
     {"kpi_id": "launches_vgv", "section": "Lançamentos", "label": "VGV (em R$ mil) - Parte Cury", "factor": 1},
     {"kpi_id": "gross_sales_vgv", "section": "VENDAS E DISTRATOS", "label": "VGV (em R$ mil)", "factor": 1},
