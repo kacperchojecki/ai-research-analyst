@@ -4,10 +4,10 @@ xls = pd.ExcelFile("data/cury_2026Q3_spreadsheet.xlsx")
 df = pd.read_excel(xls, sheet_name=xls.sheet_names[1], header=None)
 
 kpis = [
-    {"kpi_id": "launches_vgv", "section": "Lançamentos", "label": "VGV (em R$ mil) - Parte Cury", "factor": 1},
-    {"kpi_id": "gross_sales_vgv", "section": "VENDAS E DISTRATOS", "label": "VGV (em R$ mil)", "factor": 1},
-    {"kpi_id": "cancellations_vgv", "section": "VENDAS E DISTRATOS", "label": "Distratos", "factor": 1},
-    {"kpi_id": "net_sales_vgv", "section": "VENDAS E DISTRATOS", "label": "Vendas Líquidas parte Cury", "factor": 1},
+    {"kpi_id": "launches_vgv", "section": "Lançamentos", "label": "VGV (em R$ mil) - Parte Cury", "factor": 0.001},
+    {"kpi_id": "gross_sales_vgv", "section": "VENDAS E DISTRATOS", "label": "VGV (em R$ mil)", "factor": 0.001},
+    {"kpi_id": "cancellations_vgv", "section": "VENDAS E DISTRATOS", "label": "Distratos", "factor": 0.001},
+    {"kpi_id": "net_sales_vgv", "section": "VENDAS E DISTRATOS", "label": "Vendas Líquidas parte Cury", "factor": 0.001},
     {"kpi_id": "avg_sales_price", "section": "VENDAS E DISTRATOS", "label": "Preço médio por unidade (em R$)", "factor": 0.001},
     {"kpi_id": "vso_net", "section": "VENDAS E DISTRATOS", "label": "VSO Líquido", "factor": 1},
     {"kpi_id": "landbank_vgv", "section": "Banco de Terrenos", "label": "Banco de Terrenos (VGV, R$ milhões)*", "factor": 0.001},
