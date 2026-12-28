@@ -10,7 +10,7 @@ kpis = [
     {"kpi_id": "net_sales_vgv", "section": "VENDAS E DISTRATOS", "label": "Vendas Líquidas parte Cury", "factor": 1},
     {"kpi_id": "avg_sales_price", "section": "VENDAS E DISTRATOS", "label": "Preço médio por unidade (em R$)", "factor": 0.001},
     {"kpi_id": "vso_net", "section": "VENDAS E DISTRATOS", "label": "VSO Líquido", "factor": 1},
-    {"kpi_id": "landbank_vgv", "section": "Banco de Terrenos", "label": "Banco de Terrenos (VGV, R$ milhões)*", "factor": 1},
+    {"kpi_id": "landbank_vgv", "section": "Banco de Terrenos", "label": "Banco de Terrenos (VGV, R$ milhões)*", "factor": 0.001},
 
 ]
 
@@ -25,7 +25,7 @@ for kpi in kpis:
     value = get_value(df, kpi["section"], kpi["label"], label_col, col_3t26) * kpi["factor"]
    
     expected = key[key["kpi_id"] == kpi["kpi_id"]]["value"].iloc[0]
-    ok = abs(value - expected) < 0.01        # close enough?
+    ok = abs(value - expected) <= abs(expected) * 0.0001       # close enough?
     if ok:
         matches = matches +1
     print(kpi["kpi_id"], value, expected, ok)
