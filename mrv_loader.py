@@ -23,12 +23,16 @@ print(df.shape)
 label_col = find_column(df, "Dados Operacionais")
 col_3t26 = find_column(df, "3T26")
 matches = 0                                  # tally starts at zero
+results = []
 for kpi in kpis:
     value=get_value(df,kpi["section"],kpi["label"],label_col,col_3t26,"MRV Incorporação") * kpi["factor"]
+    
+    results.append({"company": "MRV", "kpi_id": kpi["kpi_id"], "value": value})
     expected = key[key["kpi_id"] == kpi["kpi_id"]]["value"].iloc[0]
     ok = abs(value - expected) <= abs(expected) * 0.0001      # close enough?
     if ok:
         matches = matches +1
     print(kpi["kpi_id"], value, expected, ok)
-    
+print(len(results))
+print(results[0])    
 print(matches, "of", len(kpis), "match")

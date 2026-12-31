@@ -20,14 +20,17 @@ key = key[key["company"] == "Cury"]          # keep only Cury rows
 col_3t26 = find_column(df, "3T26")
 print("3T26 is in column", col_3t26)
 matches = 0                                  # tally starts at zero
+results = []
 label_col= find_column(df, "VENDAS E DISTRATOS")
 for kpi in kpis:
     value = get_value(df, kpi["section"], kpi["label"], label_col, col_3t26) * kpi["factor"]
-   
+    
+    results.append({"company": "Cury", "kpi_id": kpi["kpi_id"], "value": value})
     expected = key[key["kpi_id"] == kpi["kpi_id"]]["value"].iloc[0]
     ok = abs(value - expected) <= abs(expected) * 0.0001       # close enough?
     if ok:
         matches = matches +1
     print(kpi["kpi_id"], value, expected, ok)
-
+print(len(results))
+print(results[0])
 print(matches, "of", len(kpis), "match")
